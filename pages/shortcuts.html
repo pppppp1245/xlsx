@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="엑셀 단축키 암기 트레이너 — 37개 실무 단축키를 카테고리별로 배우고 퀴즈로 확인합니다.">
+  <title>단축키 — Excel Master</title>
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/interactive.css">
+</head>
+<body data-page="shortcuts">
+
+<div id="header-mount"></div>
+
+<main class="page-main" id="main-content">
+
+  <!-- Hero -->
+  <section class="page-hero page-hero--shortcuts" aria-label="단축키 트레이너 소개">
+    <div class="container">
+      <div class="page-hero__badge">⌨️ SHORTCUTS</div>
+      <h1 class="page-hero__title">단축키 암기 트레이너</h1>
+      <p class="page-hero__sub">단순 표가 아닌 퀴즈로 외우는 실무 단축키 37개 — 시연 버튼으로 직접 확인하세요</p>
+      <div id="sc-score" class="shortcuts-score-badge" aria-live="polite">
+        정답률 0% (0/0) · 오늘 학습 0개
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- Demo sheet -->
+    <section class="shortcuts-demo-wrap" aria-label="단축키 시연 시트">
+      <h2 style="font-size:17px;font-weight:700;margin-bottom:14px">🖥 단축키 시연 시트</h2>
+      <p style="font-size:13px;color:var(--color-text-muted);margin-bottom:16px">
+        아래 단축키 카드의 <strong>▶ 시연</strong> 버튼을 누르면 여기서 효과를 확인할 수 있습니다.
+      </p>
+      <div id="sc-demo-sheet"></div>
+    </section>
+
+    <!-- Category list -->
+    <section aria-label="단축키 카테고리 목록" style="margin-top:48px">
+      <div id="sc-list"></div>
+    </section>
+
+    <!-- Quiz trainer -->
+    <section id="sc-quiz" class="quiz-trainer-section" aria-label="단축키 퀴즈 트레이너">
+      <h2 class="quiz-trainer-title">🎯 단축키 퀴즈 트레이너</h2>
+      <p style="color:var(--color-text-muted);font-size:14px;margin-bottom:20px">
+        두 가지 모드로 단축키를 완벽하게 암기하세요. 틀린 문제는 별도로 모아 복습할 수 있습니다.
+      </p>
+
+      <div class="quiz-mode-tabs" role="tablist" aria-label="퀴즈 모드 선택">
+        <button id="sc-mode-1" class="quiz-mode-tab is-active" role="tab" aria-selected="true">
+          모드 1 — 기능 설명 → 단축키 입력
+        </button>
+        <button id="sc-mode-2" class="quiz-mode-tab" role="tab" aria-selected="false">
+          모드 2 — 단축키 → 기능 4지선다
+        </button>
+      </div>
+
+      <div id="sc-quiz-app" style="min-height:200px" aria-live="polite"></div>
+
+      <div class="quiz-trainer-actions">
+        <button id="sc-next-btn" class="btn btn--secondary">다음 문제 →</button>
+        <button id="sc-show-wrong" class="btn btn--ghost" hidden>❌ 틀린 단축키만 복습</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div id="footer-mount"></div>
+<div id="ai-assistant-mount"></div>
+
+<script src="../scripts/utils.js"></script>
+<script src="../scripts/core/formula-engine.js"></script>
+<script src="../scripts/core/virtual-excel-engine.js"></script>
+<script src="../scripts/core/learning-module.js"></script>
+<script src="../scripts/core/ai-assistant.js"></script>
+<script src="../scripts/components/header.js"></script>
+<script src="../scripts/components/footer.js"></script>
+<script src="../scripts/components/keyboard-viz.js"></script>
+<script src="../scripts/pages/shortcuts.js"></script>
+<script>
+  document.getElementById("header-mount").innerHTML = ExcelMaster.renderHeader("shortcuts");
+  document.getElementById("footer-mount").innerHTML = ExcelMaster.renderFooter();
+  ExcelMaster.initHeader();
+  ExcelMaster.initTheme();
+  ExcelMaster.initSearch();
+  ExcelMaster.initProgressBar();
+  ExcelMaster.initAI?.();
+  ExcelMaster.initShortcuts();
+</script>
+</body>
+</html>

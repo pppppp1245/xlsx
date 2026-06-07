@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="엑셀 입문자를 위한 기초 실습 — 화면 구성, 셀 이동, 수식, 서식, 인쇄까지 7가지 모듈을 직접 실습합니다.">
+  <title>기초 — Excel Master</title>
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/interactive.css">
+</head>
+<body data-page="beginner">
+
+<div id="header-mount"></div>
+
+<main class="page-main" id="main-content">
+
+  <!-- Hero -->
+  <section class="page-hero" aria-label="기초 과정 소개">
+    <div class="container">
+      <div class="page-hero__badge">🟢 BEGINNER</div>
+      <h1 class="page-hero__title">엑셀 기초</h1>
+      <p class="page-hero__sub">화면 구성부터 기본 수식까지 — 7가지 모듈을 직접 실습합니다</p>
+      <div class="page-progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-label="학습 진도">
+        <div class="page-progress-bar" id="beginner-progress" data-total="7" style="width:0%"></div>
+      </div>
+      <p class="page-progress-label" id="beginner-progress-label">0 / 7 완료</p>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <div class="container modules-container">
+    <div id="lm-interface"     aria-label="모듈: 엑셀 화면 구성 이해"></div>
+    <div id="lm-navigation"   aria-label="모듈: 셀 이동 방법"></div>
+    <div id="lm-data-entry"   aria-label="모듈: 데이터 입력"></div>
+    <div id="lm-autofill"     aria-label="모듈: 자동 채우기"></div>
+    <div id="lm-basic-formula"aria-label="모듈: 기본 수식"></div>
+    <div id="lm-format-cell"  aria-label="모듈: 셀 서식"></div>
+    <div id="lm-print-setup"  aria-label="모듈: 인쇄 설정"></div>
+  </div>
+
+</main>
+
+<div id="footer-mount"></div>
+<div id="ai-assistant-mount"></div>
+
+<!-- Core scripts -->
+<script src="../scripts/utils.js"></script>
+<script src="../scripts/core/formula-engine.js"></script>
+<script src="../scripts/core/virtual-excel-engine.js"></script>
+<script src="../scripts/core/learning-module.js"></script>
+<script src="../scripts/core/ai-assistant.js"></script>
+<!-- Component scripts -->
+<script src="../scripts/components/header.js"></script>
+<script src="../scripts/components/footer.js"></script>
+<!-- Page script -->
+<script src="../scripts/pages/beginner.js"></script>
+<script>
+  // Render header & footer
+  document.getElementById("header-mount").innerHTML = ExcelMaster.renderHeader("beginner");
+  document.getElementById("footer-mount").innerHTML = ExcelMaster.renderFooter();
+  // Boot
+  ExcelMaster.initHeader();
+  ExcelMaster.initTheme();
+  ExcelMaster.initSearch();
+  ExcelMaster.initProgressBar();
+  ExcelMaster.initAI?.();
+  // Page init
+  ExcelMaster.initBeginner();
+  // Restore progress bar
+  ExcelMaster.progress.updateUI?.();
+</script>
+</body>
+</html>

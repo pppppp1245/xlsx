@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="엑셀 고급 실습 — VLOOKUP, INDEX+MATCH, 피벗 테이블, 배열수식, IFERROR, 이름정의, 데이터표 8가지 모듈.">
+  <title>고급 — Excel Master</title>
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/interactive.css">
+</head>
+<body data-page="advanced">
+
+<div id="header-mount"></div>
+
+<main class="page-main" id="main-content">
+
+  <!-- Hero -->
+  <section class="page-hero" aria-label="고급 과정 소개">
+    <div class="container">
+      <div class="page-hero__badge">🔴 ADVANCED</div>
+      <h1 class="page-hero__title">엑셀 고급</h1>
+      <p class="page-hero__sub">VLOOKUP·INDEX-MATCH·피벗·배열수식 — 상급 스킬 8개를 직접 실습합니다</p>
+      <div class="page-progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-label="학습 진도">
+        <div class="page-progress-bar" id="advanced-progress" data-total="8" style="width:0%"></div>
+      </div>
+      <p class="page-progress-label" id="advanced-progress-label">0 / 8 완료</p>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <div class="container modules-container">
+    <div id="lm-vlookup"       aria-label="모듈: VLOOKUP"></div>
+    <div id="lm-index-match"   aria-label="모듈: INDEX+MATCH"></div>
+    <div id="lm-pivot"         aria-label="모듈: 피벗 테이블"></div>
+    <div id="lm-pivot-chart"   aria-label="모듈: 피벗 차트"></div>
+    <div id="lm-array-formula" aria-label="모듈: 배열수식 SUMPRODUCT"></div>
+    <div id="lm-iferror"       aria-label="모듈: IFERROR 오류 처리"></div>
+    <div id="lm-named-range"   aria-label="모듈: 이름 정의"></div>
+    <div id="lm-data-table"    aria-label="모듈: 데이터 표 What-If 분석"></div>
+  </div>
+
+</main>
+
+<div id="footer-mount"></div>
+<div id="ai-assistant-mount"></div>
+
+<script src="../scripts/utils.js"></script>
+<script src="../scripts/core/formula-engine.js"></script>
+<script src="../scripts/core/virtual-excel-engine.js"></script>
+<script src="../scripts/core/learning-module.js"></script>
+<script src="../scripts/core/ai-assistant.js"></script>
+<script src="../scripts/components/header.js"></script>
+<script src="../scripts/components/footer.js"></script>
+<script src="../scripts/pages/advanced.js"></script>
+<script>
+  document.getElementById("header-mount").innerHTML = ExcelMaster.renderHeader("advanced");
+  document.getElementById("footer-mount").innerHTML = ExcelMaster.renderFooter();
+  ExcelMaster.initHeader();
+  ExcelMaster.initTheme();
+  ExcelMaster.initSearch();
+  ExcelMaster.initProgressBar();
+  ExcelMaster.initAI?.();
+  ExcelMaster.initAdvanced();
+  ExcelMaster.progress.updateUI?.();
+</script>
+</body>
+</html>

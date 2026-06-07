@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="대한민국 실무 엑셀 — 급여대장, 근태관리, 매출보고서, 예산비교, 견적서, 경영대시보드 6가지 실무 프로젝트.">
+  <title>실무용 — Excel Master</title>
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/interactive.css">
+</head>
+<body data-page="practical">
+
+<div id="header-mount"></div>
+
+<main class="page-main" id="main-content">
+
+  <!-- Hero -->
+  <section class="page-hero page-hero--practical" aria-label="실무용 과정 소개">
+    <div class="container">
+      <div class="page-hero__badge">⭐ PRACTICAL</div>
+      <h1 class="page-hero__title">실무용 엑셀</h1>
+      <p class="page-hero__sub">취업 첫날부터 바로 만드는 6가지 실무 파일 — 직접 수식을 입력하고 완성합니다</p>
+
+      <!-- Quick nav -->
+      <nav class="practical-nav" aria-label="섹션 바로가기">
+        <a href="#sec-salary"       class="practical-nav__item">💰 급여대장</a>
+        <a href="#sec-attendance"   class="practical-nav__item">📅 근태관리</a>
+        <a href="#sec-sales-report" class="practical-nav__item">📊 매출보고서</a>
+        <a href="#sec-budget"       class="practical-nav__item">💼 예산비교</a>
+        <a href="#sec-invoice"      class="practical-nav__item">📄 견적서</a>
+        <a href="#sec-dashboard"    class="practical-nav__item">🎯 대시보드</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Sections -->
+  <div class="container practical-container">
+    <article id="sec-salary"       class="practical-section" aria-label="급여대장 만들기"></article>
+    <article id="sec-attendance"   class="practical-section" aria-label="근태관리표"></article>
+    <article id="sec-sales-report" class="practical-section" aria-label="매출보고서"></article>
+    <article id="sec-budget"       class="practical-section" aria-label="예산 vs 실적 비교표"></article>
+    <article id="sec-invoice"      class="practical-section" aria-label="견적서 거래명세서"></article>
+    <article id="sec-dashboard"    class="practical-section" aria-label="경영 현황 대시보드"></article>
+  </div>
+
+</main>
+
+<div id="footer-mount"></div>
+<div id="ai-assistant-mount"></div>
+
+<script src="../scripts/utils.js"></script>
+<script src="../scripts/core/formula-engine.js"></script>
+<script src="../scripts/core/virtual-excel-engine.js"></script>
+<script src="../scripts/core/learning-module.js"></script>
+<script src="../scripts/core/ai-assistant.js"></script>
+<script src="../scripts/components/header.js"></script>
+<script src="../scripts/components/footer.js"></script>
+<script src="../scripts/pages/practical.js"></script>
+<script>
+  document.getElementById("header-mount").innerHTML = ExcelMaster.renderHeader("practical");
+  document.getElementById("footer-mount").innerHTML = ExcelMaster.renderFooter();
+  ExcelMaster.initHeader();
+  ExcelMaster.initTheme();
+  ExcelMaster.initSearch();
+  ExcelMaster.initProgressBar();
+  ExcelMaster.initAI?.();
+  ExcelMaster.initPractical();
+</script>
+</body>
+</html>

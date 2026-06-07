@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="엑셀 중급 함수 실습 — IF, SUMIF, COUNTIF, 텍스트·날짜 함수, 조건부 서식, 데이터 유효성, 정렬·필터 8가지 모듈.">
+  <title>중급 — Excel Master</title>
+  <link rel="stylesheet" href="../styles/variables.css">
+  <link rel="stylesheet" href="../styles/main.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/interactive.css">
+</head>
+<body data-page="intermediate">
+
+<div id="header-mount"></div>
+
+<main class="page-main" id="main-content">
+
+  <!-- Hero -->
+  <section class="page-hero" aria-label="중급 과정 소개">
+    <div class="container">
+      <div class="page-hero__badge">🟡 INTERMEDIATE</div>
+      <h1 class="page-hero__title">엑셀 중급</h1>
+      <p class="page-hero__sub">IF·SUMIF·날짜·조건부 서식까지 — 실무 함수 8개를 직접 실습합니다</p>
+      <div class="page-progress-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-label="학습 진도">
+        <div class="page-progress-bar" id="intermediate-progress" data-total="8" style="width:0%"></div>
+      </div>
+      <p class="page-progress-label" id="intermediate-progress-label">0 / 8 완료</p>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <div class="container modules-container">
+    <div id="lm-if"          aria-label="모듈: IF 함수"></div>
+    <div id="lm-sumif"       aria-label="모듈: SUMIF/SUMIFS"></div>
+    <div id="lm-countif"     aria-label="모듈: COUNTIF/COUNTIFS"></div>
+    <div id="lm-text-func"   aria-label="모듈: 텍스트 함수"></div>
+    <div id="lm-date-func"   aria-label="모듈: 날짜 함수"></div>
+    <div id="lm-conditional" aria-label="모듈: 조건부 서식"></div>
+    <div id="lm-data-valid"  aria-label="모듈: 데이터 유효성 검사"></div>
+    <div id="lm-sort-filter" aria-label="모듈: 정렬 및 필터"></div>
+  </div>
+
+</main>
+
+<div id="footer-mount"></div>
+<div id="ai-assistant-mount"></div>
+
+<script src="../scripts/utils.js"></script>
+<script src="../scripts/core/formula-engine.js"></script>
+<script src="../scripts/core/virtual-excel-engine.js"></script>
+<script src="../scripts/core/learning-module.js"></script>
+<script src="../scripts/core/ai-assistant.js"></script>
+<script src="../scripts/components/header.js"></script>
+<script src="../scripts/components/footer.js"></script>
+<script src="../scripts/pages/intermediate.js"></script>
+<script>
+  document.getElementById("header-mount").innerHTML = ExcelMaster.renderHeader("intermediate");
+  document.getElementById("footer-mount").innerHTML = ExcelMaster.renderFooter();
+  ExcelMaster.initHeader();
+  ExcelMaster.initTheme();
+  ExcelMaster.initSearch();
+  ExcelMaster.initProgressBar();
+  ExcelMaster.initAI?.();
+  ExcelMaster.initIntermediate();
+  ExcelMaster.progress.updateUI?.();
+</script>
+</body>
+</html>
